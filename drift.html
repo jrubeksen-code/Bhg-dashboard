@@ -69,24 +69,21 @@ select{
 <h1>📋 Daglig drift</h1>
 <div class="card">
  
-<h2>📍 Registreringsnivå</h2>
+<h2>📍 Registrering</h2>
  
-<label>Velg nivå</label>
+<label>Registreringsnivå</label>
  
-<select id="nivaa">
+<select id="nivaa" onchange="oppdaterVisning()">
     <option value="">Velg nivå</option>
     <option value="barnehage">Barnehage</option>
     <option value="avdeling">Avdeling</option>
-    <option value="base">Base</option>
+    <option value="underavdeling">Underavdeling</option>
 </select>
  
-<label>Velg enhet</label>
- 
-<select id="enhet">
-    <option value="">Velg enhet</option>
-</select>
+<div id="lokasjonFelter"></div>
  
 </div>
+ 
   
 <div class="card">
  
