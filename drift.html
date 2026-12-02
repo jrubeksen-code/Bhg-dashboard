@@ -142,6 +142,53 @@ Lagre dagens drift
 <div id="result"></div>
  
 <script>
+ document
+.getElementById('nivaa')
+.addEventListener('change', oppdaterEnheter);
+ 
+function oppdaterEnheter(){
+ 
+    let nivaa =
+    document.getElementById('nivaa').value;
+ 
+    let enhet =
+    document.getElementById('enhet');
+ 
+    if(nivaa === "barnehage"){
+ 
+        enhet.innerHTML = `
+        <option>Sørenga barnehage</option>
+        `;
+    }
+ 
+    else if(nivaa === "avdeling"){
+ 
+        enhet.innerHTML = `
+        <option>Sjøstjerna</option>
+        <option>Krabben</option>
+        <option>Blekkspruten</option>
+        <option>Fyrtårnet</option>
+        `;
+    }
+ 
+    else if(nivaa === "base"){
+ 
+        enhet.innerHTML = `
+        <option>Rød base</option>
+        <option>Blå base</option>
+        <option>Gul base</option>
+        <option>Nord</option>
+        <option>Sør</option>
+        `;
+    }
+ 
+    else{
+ 
+        enhet.innerHTML =
+        `<option>Velg enhet</option>`;
+    }
+ 
+}
  
 function calculateStatus(){
  
