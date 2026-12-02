@@ -1,13 +1,190 @@
-<p>
-  <a href="drift.html"
-     style="
-     background:#1a73e8;
-     color:white;
-     padding:10px 16px;
-     border-radius:8px;
-     text-decoration:none;
-     font-weight:bold;">
-     ⚙ Administrasjon
-  </a>
-</p>
+<!DOCTYPE html>
+<html lang="no">
+ 
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+ 
+<title>Daglig drift</title>
+ 
+<style>
+ 
+body{
+    font-family:Arial,sans-serif;
+    max-width:1000px;
+    margin:auto;
+    padding:20px;
+    background:#f5f7fa;
+}
+ 
+h1{
+    color:#43a047;
+}
+ 
+.card{
+    background:white;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:12px;
+    box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+ 
+label{
+    display:block;
+    margin-top:12px;
+    font-weight:bold;
+}
+ 
+input{
+    width:100%;
+    padding:10px;
+    margin-top:4px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    box-sizing:border-box;
+}
+ 
+button{
+    margin-top:20px;
+    background:#43a047;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:8px;
+    cursor:pointer;
+}
+ 
+.summary{
+    background:#e8f5e9;
+    padding:15px;
+    margin-top:20px;
+    border-radius:8px;
+}
+ 
+</style>
+ 
+</head>
+ 
+<body>
+ 
+<h1>📋 Daglig drift</h1>
+ 
+<div class="card">
+ 
+<h2>👶 Barn til stede</h2>
+ 
+<label>Barn under 3 år</label>
+<input id="smallChildren" type="number" value="0">
+ 
+<label>Barn over 3 år</label>
+<input id="largeChildren" type="number" value="0">
+ 
+</div>
+ 
+<div class="card">
+ 
+<h2>👩‍🏫 Bemanning</h2>
+ 
+<label>Ansatte på jobb</label>
+<input id="staff" type="number" value="0">
+ 
+<label>Ansatte fraværende</label>
+<input id="absence" type="number" value="0">
+ 
+</div>
+ 
+<div class="card">
+ 
+<h2>⏱ Midlertidig utilgjengelige</h2>
+ 
+<label>Møter</label>
+<input id="meetings" type="number" value="0">
+ 
+<label>Foreldresamtaler</label>
+<input id="parentMeetings" type="number" value="0">
+ 
+<label>Administrasjon</label>
+<input id="adminWork" type="number" value="0">
+ 
+<label>Kurs</label>
+<input id="training" type="number" value="0">
+ 
+<label>Annet</label>
+<input id="other" type="number" value="0">
+ 
+</div>
+ 
+<button onclick="calculateStatus()">
+ 
+Lagre dagens drift
+ 
+</button>
+ 
+<div id="result"></div>
+ 
+<script>
+ 
+function calculateStatus(){
+ 
+let smallChildren =
+Number(document.getElementById('smallChildren').value);
+ 
+let largeChildren =
+Number(document.getElementById('largeChildren').value);
+ 
+let staff =
+Number(document.getElementById('staff').value);
+ 
+let meetings =
+Number(document.getElementById('meetings').value);
+ 
+let parentMeetings =
+Number(document.getElementById('parentMeetings').value);
+ 
+let adminWork =
+Number(document.getElementById('adminWork').value);
+ 
+let training =
+Number(document.getElementById('training').value);
+ 
+let other =
+Number(document.getElementById('other').value);
+ 
+let totalChildren =
+smallChildren + largeChildren;
+ 
+let unavailable =
+meetings +
+parentMeetings +
+adminWork +
+training +
+other;
+ 
+let availableStaff =
+staff - unavailable;
+ 
+document.getElementById('result').innerHTML = `
+ 
+<div class="summary">
+ 
+<h3>Oversikt</h3>
+ 
+<p><strong>Totalt barn:</strong> ${totalChildren}</p>
+ 
+<p><strong>Ansatte på jobb:</strong> ${staff}</p>
+ 
+<p><strong>Utilgjengelige ansatte:</strong> ${unavailable}</p>
+ 
+<p><strong>Tilgjengelige ansatte:</strong> ${availableStaff}</p>
+ 
+</div>
+ 
+`;
+ 
+}
+ 
+</script>
+ 
+</body>
+</html>
  
