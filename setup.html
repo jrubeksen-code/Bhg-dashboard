@@ -77,6 +77,38 @@ button:hover{
  
 </style>
 </head>
+ <script>
+ 
+function leggTilStruktur(){
+ 
+    let barnehage =
+    document.getElementById('barnehage').value;
+ 
+    let avdeling =
+    document.getElementById('avdeling').value;
+ 
+    let base =
+    document.getElementById('base').value;
+ 
+    document.getElementById('struktur').innerHTML += `
+        <div style="
+            margin-top:10px;
+            padding:10px;
+            background:#f1f5f9;
+            border-radius:8px;
+        ">
+            <strong>${barnehage}</strong><br>
+            └─ ${avdeling}<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;└─ ${base}
+        </div>
+    `;
+ 
+    document.getElementById('avdeling').value = "";
+    document.getElementById('base').value = "";
+ 
+}
+ 
+</script>
  
 <body>
  
