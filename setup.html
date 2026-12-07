@@ -136,7 +136,7 @@ struktur.forEach(item => {
         ">
             <strong>${barnehage}</strong><br>
             └─ ${avdeling}<br>
-            &nbsp;&nbsp;&nbsp;&nbsp;└─ ${base}
+            &nbsp;&nbsp;&nbsp;&nbsp;└─ ${underavdeling}
         </div>
     `;
  
@@ -151,30 +151,15 @@ struktur.forEach(item => {
  
 <a href="index.html" class="back-button">
 ← Til Dashboard
- <h1>⚙️ Oppsett</h1>
+</a>
+ 
+<h1>⚙️ Oppsett</h1>
  
 <div class="card">
  
-<h2>Barnehagestruktur</h2>
- 
-<label>Barnehage</label>
-<input id="barnehage" type="text">
- 
-<label>Avdeling</label>
-<input id="avdeling" type="text">
- 
-<label>Underavdeling</label>
-<input id="base" type="text">
- 
-<button onclick="leggTilStruktur()">
-Legg til
-</button>
- 
-<div id="struktur"></div>
- 
+...
 </div>
  
-</a>
  
 <h
  
