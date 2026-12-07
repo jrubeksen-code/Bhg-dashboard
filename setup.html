@@ -91,7 +91,17 @@ function leggTilStruktur(){
     document.getElementById('avdeling').value;
  
     let base =
-    document.getElementById('base').value;
+    document.getElementById('underavdeling').value;
+ struktur.push({
+    barnehage: barnehage,
+    avdeling: avdeling,
+    underavdeling: underavdeling
+});
+ 
+localStorage.setItem(
+    "barnehageStruktur",
+    JSON.stringify(struktur)
+);
  
     document.getElementById('struktur').innerHTML += `
         <div style="
@@ -108,7 +118,7 @@ function leggTilStruktur(){
  
     document.getElementById('avdeling').value = "";
     document.getElementById('Underavdeling').value = "";
- 
+ console.log(struktur);
 }
  
 </script>
