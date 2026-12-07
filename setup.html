@@ -102,6 +102,30 @@ localStorage.setItem(
     "barnehageStruktur",
     JSON.stringify(struktur)
 );
+ localStorage.setItem(
+    "barnehageStruktur",
+    JSON.stringify(struktur)
+);
+ 
+console.log(struktur);
+ 
+document.getElementById('struktur').innerHTML = "";
+ 
+struktur.forEach(item => {
+ 
+    document.getElementById('struktur').innerHTML += `
+        <div style="
+            margin-top:10px;
+            padding:10px;
+            background:#f1f5f9;
+            border-radius:8px;">
+            <strong>${item.barnehage}</strong><br>
+            └─ ${item.avdeling}<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;└─ ${item.underavdeling}
+        </div>
+    `;
+});
+ 
  
     document.getElementById('struktur').innerHTML += `
         <div style="
