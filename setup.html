@@ -78,6 +78,9 @@ button:hover{
 </style>
 </head>
  <script>
+ let struktur =
+JSON.parse(localStorage.getItem("barnehageStruktur"))
+|| [];
  
 function leggTilStruktur(){
  
