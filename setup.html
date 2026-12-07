@@ -9,38 +9,6 @@
 <style>
  
 body{
- <h2>⚙ Oppsett av barnehagestruktur</h2>
- 
-<div>
-    <input type="text" id="barnehageNavn" placeholder="Ny barnehage">
-    <button onclick="leggTilBarnehage()">Legg til barnehage</button>
-</div>
- 
-<hr>
- 
-<div>
-    <select id="valgtBarnehage"></select>
- 
-    <input type="text" id="avdelingNavn" placeholder="Ny avdeling">
-    <button onclick="leggTilAvdeling()">Legg til avdeling</button>
-</div>
- 
-<hr>
- 
-<div>
-    <select id="valgtAvdeling"></select>
- 
-    <input type="text" id="underavdelingNavn" placeholder="Ny underavdeling">
-    <button onclick="leggTilUnderavdeling()">Legg til underavdeling</button>
-</div>
- 
-<hr>
- 
-<h3>Registrert struktur</h3>
- 
-<pre id="strukturVisning"></pre>
- 
-<script>
  
 let struktur =
 JSON.parse(localStorage.getItem("barnehageStruktur"))
