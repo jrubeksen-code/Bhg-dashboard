@@ -9,7 +9,7 @@
 <style>
  
 body{
-    font-family:Arial, sans-serif;
+    font-family: Arial, sans-serif;
     background:#f5f7fa;
     max-width:1000px;
     margin:auto;
@@ -58,13 +58,6 @@ button:hover{
     background:#155bc4;
 }
  
-.summary{
-    margin-top:20px;
-    background:#e8f5e9;
-    padding:15px;
-    border-radius:8px;
-}
- 
 .back-button{
     display:inline-block;
     margin-bottom:20px;
@@ -75,77 +68,15 @@ button:hover{
     border-radius:8px;
 }
  
-</style>
-</head>
- <script>
- let struktur =
-JSON.parse(localStorage.getItem("barnehageStruktur"))
-|| [];
- 
-function leggTilStruktur(){
- 
-    let barnehage =
-    document.getElementById('barnehage').value;
- 
-    let avdeling =
-    document.getElementById('avdeling').value;
- 
-    let underavdeling =
-    document.getElementById('underavdeling').value;
- struktur.push({
-    barnehage: barnehage,
-    avdeling: avdeling,
-    underavdeling: underavdeling
-});
- 
-localStorage.setItem(
-    "barnehageStruktur",
-    JSON.stringify(struktur)
-);
- localStorage.setItem(
-    "barnehageStruktur",
-    JSON.stringify(struktur)
-);
- 
-console.log(struktur);
- 
-document.getElementById('struktur').innerHTML = "";
- 
-struktur.forEach(item => {
- 
-    document.getElementById('struktur').innerHTML += `
-        <div style="
-            margin-top:10px;
-            padding:10px;
-            background:#f1f5f9;
-            border-radius:8px;">
-            <strong>${item.barnehage}</strong><br>
-            └─ ${item.avdeling}<br>
-            &nbsp;&nbsp;&nbsp;&nbsp;└─ ${item.underavdeling}
-        </div>
-    `;
-});
- 
- 
-    document.getElementById('struktur').innerHTML += `
-        <div style="
-            margin-top:10px;
-            padding:10px;
-            background:#f1f5f9;
-            border-radius:8px;
-        ">
-            <strong>${barnehage}</strong><br>
-            └─ ${avdeling}<br>
-            &nbsp;&nbsp;&nbsp;&nbsp;└─ ${underavdeling}
-        </div>
-    `;
- 
-    document.getElementById('avdeling').value = "";
-    document.getElementById('underavdeling').value = "";
- console.log(struktur);
+.struktur-kort{
+    margin-top:10px;
+    padding:10px;
+    background:#f1f5f9;
+    border-radius:8px;
 }
  
-</script>
+</style>
+</head>
  
 <body>
  
@@ -157,9 +88,94 @@ struktur.forEach(item => {
  
 <div class="card">
  
-...
+<h2>Barnehagestruktur</h2>
+ 
+<label>Barnehage</label>
+<input id="barnehage" type="text">
+ 
+<label>Avdeling</label>
+<input id="avdeling" type="text">
+ 
+<label>Underavdeling</label>
+<input id="underavdeling" type="text">
+ 
+<button onclick="leggTilStruktur()">
+Legg til
+</button>
+ 
 </div>
  
+<div class="card">
  
-<h
+<h2>Registrert struktur</h2>
+ 
+<div id="struktur"></div>
+ 
+</div>
+ 
+<script>
+ 
+let struktur =
+JSON.parse(localStorage.getItem("barnehageStruktur"))
+|| [];
+ 
+visStruktur();
+ 
+function leggTilStruktur(){
+ 
+    let barnehage =
+    document.getElementById('barnehage').value;
+ 
+    let avdeling =
+    document.getElementById('avdeling').value;
+ 
+    let underavdeling =
+    document.getElementById('underavdeling').value;
+ 
+    if(!barnehage || !avdeling || !underavdeling){
+        alert("Fyll ut alle feltene.");
+        return;
+    }
+ 
+    struktur.push({
+        barnehage: barnehage,
+        avdeling: avdeling,
+        underavdeling: underavdeling
+    });
+ 
+    localStorage.setItem(
+        "barnehageStruktur",
+        JSON.stringify(struktur)
+    );
+ 
+    visStruktur();
+ 
+    document.getElementById('barnehage').value = "";
+    document.getElementById('avdeling').value = "";
+    document.getElementById('underavdeling').value = "";
+}
+ 
+function visStruktur(){
+ 
+    let visning =
+    document.getElementById('struktur');
+ 
+    visning.innerHTML = "";
+ 
+    struktur.forEach(item => {
+ 
+        visning.innerHTML += `
+        <div class="struktur-kort">
+            <strong>${item.barnehage}</strong><br>
+            └─ ${item.avdeling}<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;└─ ${item.underavdeling}
+        </div>
+        `;
+    });
+}
+ 
+</script>
+ 
+</body>
+</html>
  
