@@ -132,10 +132,11 @@ function leggTilStruktur(){
     let underavdeling =
     document.getElementById('underavdeling').value;
  
-    if(!barnehage || !avdeling || !underavdeling){
-        alert("Fyll ut alle feltene.");
-        return;
-    }
+   if(!barnehage || !avdeling){
+    alert("Fyll ut barnehage og avdeling.");
+    return;
+}
+ 
  
     struktur.push({
         barnehage: barnehage,
